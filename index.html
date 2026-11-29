@@ -45,29 +45,45 @@ footer { margin-top:70px; padding-top:20px; border-top:1px solid var(--line); co
 <footer>SPACE DALI © <span id="year"></span></footer>
 </main>
 <script>
-// 更新するときは、この配列に記事を追加・編集してください。
-// category: NEWS / LIVE / RELEASE, date: YYYY.MM.DD, title, content, url (optional)
-const DATA = [
-  { category:'NEWS', date:'2026.11.29', title:'WEBSITE OPEN', content:'SPACE DALI official website.\nNews, live information and releases will be posted here.' },
-  { category:'LIVE', date:'2026.12.XX', title:'LIVE INFORMATION', content:'Details to be announced.', url:'' },
-  { category:'RELEASE', date:'2027.04.XX', title:'GHOST SKETCH', content:'SPACE DALI 1st album.\n\n船酔 / 珊瑚 / GHOST SKETCH / 顕微鏡 / 曲名未定', url:'' }
-];
+// Google Sheets API (Apps Script) endpoint
+const API_URL = 'https://script.google.com/macros/s/AKfycbzCx3X4FVcjoRAlFIwk-CT35EhqXmf5EMBpMciPiYN3mz6DuVPCzuDgBJEhqE6hlLZS/exec';
 const entries = document.getElementById('entries');
 const buttons = [...document.querySelectorAll('nav button')];
+let DATA = [];
+let currentTab = 'NEWS';
+
 function render(tab) {
-  const items = DATA.filter(item => item.category === tab).sort((a,b)=>b.date.localeCompare(a.date));
+  currentTab = tab;
+  const items = DATA.filter(item => String(item.category || '').toUpperCase() === tab)
+    .sort((a,b)=>String(b.date || '').localeCompare(String(a.date || '')));
   entries.innerHTML = items.length ? items.map(item => `
-    <article class="entry"><div class="date">${escapeHTML(item.date)}</div><div>
-      <h2>${escapeHTML(item.title)}</h2><p>${escapeHTML(item.content)}</p>
+    <article class="entry"><div class="date">${escapeHTML(item.date || '')}</div><div>
+      <h2>${escapeHTML(item.title || '')}</h2><p>${escapeHTML(item.content || '')}</p>
       ${item.url ? `<a href="${escapeAttr(item.url)}" target="_blank" rel="noopener noreferrer">MORE ↗</a>` : ''}
     </div></article>`).join('') : '<div class="empty">NO INFORMATION</div>';
   buttons.forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
 }
 function escapeHTML(s='') { return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function escapeAttr(s='') { return escapeHTML(s); }
+function loadData() {
+  entries.innerHTML = '<div class="empty">LOADING...</div>';
+  const callbackName = 'spaceDaliDataCallback';
+  window[callbackName] = function(data) {
+    DATA = Array.isArray(data) ? data : [];
+    render(currentTab);
+    delete window[callbackName];
+  };
+  const script = document.createElement('script');
+  script.src = API_URL + '?callback=' + callbackName + '&t=' + Date.now();
+  script.onerror = function() {
+    entries.innerHTML = '<div class="empty">DATA COULD NOT BE LOADED. PLEASE TRY AGAIN LATER.</div>';
+    delete window[callbackName];
+  };
+  document.head.appendChild(script);
+}
 buttons.forEach(b=>b.addEventListener('click',()=>render(b.dataset.tab)));
 document.getElementById('year').textContent = new Date().getFullYear();
-render('NEWS');
+loadData();
 </script>
 </body>
 </html>
