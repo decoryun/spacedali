@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SPACE DALI | Prototype (not published)</title>
+<style>
+:root{--bg:#080808;--fg:#f1f1f1;--muted:#8c8c8c;--line:#333;--accent:#d8ff38}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:Arial,Helvetica,sans-serif}
+main{width:min(900px,92vw);margin:auto;padding:60px 0 100px}
+header{margin-bottom:48px;position:relative}.kicker{font-size:12px;letter-spacing:.24em;color:var(--muted)}
+h1{font-size:clamp(40px,8vw,86px);line-height:.95;letter-spacing:-.06em;margin:18px 0}
+.subtitle{color:var(--muted);font-size:13px;letter-spacing:.12em}
+.menu-toggle{position:absolute;right:0;top:0;border:1px solid var(--line);background:transparent;color:var(--fg);padding:10px 14px;cursor:pointer}
+.menu{position:absolute;z-index:10;right:0;top:48px;background:#141414;border:1px solid var(--line);padding:10px;min-width:210px}
+.menu[hidden]{display:none}.menu a{display:block;color:var(--fg);text-decoration:none;padding:10px 12px}.menu a:hover{color:var(--accent)}
+.tabs{display:flex;border-block:1px solid var(--line);margin-bottom:38px}
+.tabs button{flex:1;background:none;border:0;color:var(--muted);font-weight:bold;letter-spacing:.1em;padding:18px 4px;cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--accent);border-bottom:2px solid var(--accent)}
+.panel[hidden]{display:none}.placeholder{color:var(--muted);padding:30px 0;min-height:150px}
+.work{border-bottom:1px solid var(--line);padding:20px 0}.work h2{font-size:20px;margin:0 0 16px}
+.work-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.media-placeholder{aspect-ratio:16/9;background:#222;display:grid;place-items:center;color:var(--muted);font-size:13px}
+.work p{margin:0;line-height:1.7;color:#ccc}
+.video-section{margin-top:60px;border-top:1px solid var(--line);padding-top:24px}
+.video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+footer{margin-top:70px;border-top:1px solid var(--line);padding-top:20px;font-size:11px;color:var(--muted)}
+@media(max-width:600px){main{padding-top:35px}.tabs button{font-size:11px;letter-spacing:0}.work-layout{grid-template-columns:1fr}.video-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="kicker">OFFICIAL WEBSITE</div>
+<button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="メニューを開く">☰</button>
+<nav class="menu" id="site-menu" aria-label="サイトメニュー" hidden>
+<a href="#about">about SPACE DALI</a><a href="#member">member</a>
+<a href="#news">NEWS</a><a href="#live">LIVE</a><a href="#release">RELEASE</a><a href="#works">WORKS</a><a href="#contact">contact</a>
+</nav>
+<h1>SPACE DALI</h1><div class="subtitle">SOUND / IMAGE / SPACE</div>
+</header>
+<div class="tabs" role="tablist" aria-label="コンテンツ">
+<button role="tab" aria-selected="true" aria-controls="news" data-tab="news">NEWS</button>
+<button role="tab" aria-selected="false" aria-controls="live" data-tab="live">LIVE</button>
+<button role="tab" aria-selected="false" aria-controls="release" data-tab="release">RELEASE</button>
+<button role="tab" aria-selected="false" aria-controls="works" data-tab="works">WORKS</button>
+</div>
+<section class="panel" role="tabpanel" id="news"><div class="placeholder">NEWS / データ連携前の試作表示</div></section>
+<section class="panel" role="tabpanel" id="live" hidden><div class="placeholder">LIVE / データ連携前の試作表示</div></section>
+<section class="panel" role="tabpanel" id="release" hidden><div class="placeholder">RELEASE / データ連携前の試作表示</div></section>
+<section class="panel" role="tabpanel" id="works" hidden>
+<article class="work"><h2>作品タイトル（レイアウト確認用）</h2>
+<div class="work-layout"><div class="media-placeholder">作品の再生・表示エリア</div>
+<div><p>作品コメントを表示する領域。左に作品、右にコメントを配置する。</p>
+<p style="color:var(--muted);font-size:12px;margin-top:16px">CREATOR / 公開日</p></div></div></article>
+</section>
+<section class="video-section" aria-label="VIDEO"><h2>VIDEO</h2>
+<div class="video-grid"><div class="media-placeholder">VIDEO 1</div><div class="media-placeholder">VIDEO 2</div><div class="media-placeholder">VIDEO 3</div></div>
+</section>
+<footer>SPACE DALI © <span id="year"></span> | DEVELOPMENT PROTOTYPE</footer>
+</main>
+<script>
+const tabs=[...document.querySelectorAll('[data-tab]')];
+function selectTab(id){tabs.forEach(button=>button.setAttribute('aria-selected',String(button.dataset.tab===id)));
+document.querySelectorAll('.panel').forEach(panel=>{panel.hidden=panel.id!==id});}
+tabs.forEach(button=>button.addEventListener('click',()=>selectTab(button.dataset.tab)));
+const toggle=document.querySelector('#menu-toggle'),menu=document.querySelector('#site-menu');
+toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden));});
+menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{const id=link.hash.slice(1);
+if(['news','live','release','works'].includes(id))selectTab(id);
+menu.hidden=true;toggle.setAttribute('aria-expanded','false');}));
+document.querySelector('#year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
