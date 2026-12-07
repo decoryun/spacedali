@@ -89,14 +89,30 @@ function showEntries(category){
 ['news','live','release'].forEach(showEntries);
 
 const tabs=[...document.querySelectorAll('[data-tab]')];
-function selectTab(id){tabs.forEach(button=>button.setAttribute('aria-selected',String(button.dataset.tab===id)));
-document.querySelectorAll('.panel').forEach(panel=>{panel.hidden=panel.id!==id});}
-tabs.forEach(button=>button.addEventListener('click',()=>selectTab(button.dataset.tab)));
+const tabIds=['news','live','release','works'];
+function selectTab(id){
+  if(!tabIds.includes(id))return;
+  tabs.forEach(button=>button.setAttribute('aria-selected',String(button.dataset.tab===id)));
+  document.querySelectorAll('.panel').forEach(panel=>{panel.hidden=panel.id!==id;});
+}
+function syncTabFromUrl(){
+  const id=location.hash.slice(1).toLowerCase();
+  if(tabIds.includes(id))selectTab(id);
+}
+tabs.forEach(button=>button.addEventListener('click',()=>{
+  const id=button.dataset.tab;
+  selectTab(id);
+  if(location.hash!==('#'+id))history.replaceState(null,'','#'+id);
+}));
+window.addEventListener('hashchange',syncTabFromUrl);
+syncTabFromUrl();
 const toggle=document.querySelector('#menu-toggle'),menu=document.querySelector('#site-menu');
 toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden));});
-menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{const id=link.hash.slice(1);
-if(['news','live','release','works'].includes(id))selectTab(id);
-menu.hidden=true;toggle.setAttribute('aria-expanded','false');}));
+menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
+  const id=link.hash.slice(1);
+  if(tabIds.includes(id))selectTab(id);
+  menu.hidden=true;toggle.setAttribute('aria-expanded','false');
+}));
 document.querySelector('#year').textContent=new Date().getFullYear();
 </script>
 </body>
