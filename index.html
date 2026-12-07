@@ -18,7 +18,14 @@ h1{font-size:clamp(40px,8vw,86px);line-height:.95;letter-spacing:-.06em;margin:1
 .tabs{display:flex;border-block:1px solid var(--line);margin-bottom:38px}
 .tabs button{flex:1;background:none;border:0;color:var(--muted);font-weight:bold;letter-spacing:.1em;padding:18px 4px;cursor:pointer}
 .tabs button[aria-selected="true"]{color:var(--accent);border-bottom:2px solid var(--accent)}
-.panel[hidden]{display:none}.placeholder{color:var(--muted);padding:30px 0;min-height:150px}
+.panel[hidden]{display:none}
+.entry{padding:24px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:140px 1fr;gap:18px}
+.entry-date{color:var(--muted);font-size:12px}
+.entry-title{font-size:20px;margin:0 0 12px}
+.entry-text{color:#ccc;line-height:1.75;white-space:pre-wrap;margin:0}
+.info-section{border-top:1px solid var(--line);margin-top:36px;padding-top:16px}
+.info-section p{color:#ccc;line-height:1.7}
+@media(max-width:600px){.entry{grid-template-columns:1fr;gap:8px}}.placeholder{color:var(--muted);padding:30px 0;min-height:150px}
 .work{border-bottom:1px solid var(--line);padding:20px 0}.work h2{font-size:20px;margin:0 0 16px}
 .work-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .media-placeholder{aspect-ratio:16/9;background:#222;display:grid;place-items:center;color:var(--muted);font-size:13px}
@@ -46,9 +53,9 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding-top:20px;font-si
 <button role="tab" aria-selected="false" aria-controls="release" data-tab="release">RELEASE</button>
 <button role="tab" aria-selected="false" aria-controls="works" data-tab="works">WORKS</button>
 </div>
-<section class="panel" role="tabpanel" id="news"><div class="placeholder">NEWS / データ連携前の試作表示</div></section>
-<section class="panel" role="tabpanel" id="live" hidden><div class="placeholder">LIVE / データ連携前の試作表示</div></section>
-<section class="panel" role="tabpanel" id="release" hidden><div class="placeholder">RELEASE / データ連携前の試作表示</div></section>
+<section class="panel" role="tabpanel" id="news"></section>
+<section class="panel" role="tabpanel" id="live" hidden></section>
+<section class="panel" role="tabpanel" id="release" hidden></section>
 <section class="panel" role="tabpanel" id="works" hidden>
 <article class="work"><h2>作品タイトル（レイアウト確認用）</h2>
 <div class="work-layout"><div class="media-placeholder">作品の再生・表示エリア</div>
@@ -58,9 +65,32 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding-top:20px;font-si
 <section class="video-section" aria-label="VIDEO"><h2>VIDEO</h2>
 <div class="video-grid"><div class="media-placeholder">VIDEO 1</div><div class="media-placeholder">VIDEO 2</div><div class="media-placeholder">VIDEO 3</div></div>
 </section>
+<section id="about" class="info-section"><h2>ABOUT SPACE DALI</h2><p>SPACE DALIの公式サイトです。</p></section>
+<section id="member" class="info-section"><h2>MEMBER</h2><p>IMØVE / iMAKeTo_叵？ / 那由多ネクト</p></section>
+<section id="contact" class="info-section"><h2>CONTACT</h2><p>お問い合わせ窓口は準備中です。</p></section>
 <footer>SPACE DALI © <span id="year"></span> | DEVELOPMENT PROTOTYPE</footer>
 </main>
 <script>
+
+const CONTENTS=[
+ {category:"news",date:"2026-12-28",title:"12月28日 ライブ出演",content:"SPACE DALIが12月28日にライブに出演します。会場・出演時間はLIVEをご確認ください。"},
+ {category:"live",date:"2026-12-28",title:"鳴り響く / SPACE DALI 出演",content:"2026年12月28日（月）\n会場：LIVE rise（山口県周南市新町2-27-1 ダイヤビルB1F）\nOPEN 18:00\nSPACE DALI 出演予定 18:30〜19:00\n※出演時間は変更となる場合があります。"}
+];
+function showEntries(category){
+ const target=document.getElementById(category);target.replaceChildren();
+ const list=CONTENTS.filter(x=>x.category===category).sort((a,b)=>b.date.localeCompare(a.date));
+ if(!list.length){const p=document.createElement('p');p.className='placeholder';p.textContent='情報は準備中です。';target.append(p);return;}
+ for(const entry of list){
+ const article=document.createElement('article');article.className='entry';
+ const date=document.createElement('span');date.className='entry-date';date.textContent=entry.date;
+ const body=document.createElement('div');
+ const title=document.createElement('h2');title.className='entry-title';title.textContent=entry.title;
+ const text=document.createElement('p');text.className='entry-text';text.textContent=entry.content;
+ body.append(title,text);article.append(date,body);target.append(article);
+ }
+}
+['news','live','release'].forEach(showEntries);
+
 const tabs=[...document.querySelectorAll('[data-tab]')];
 function selectTab(id){tabs.forEach(button=>button.setAttribute('aria-selected',String(button.dataset.tab===id)));
 document.querySelectorAll('.panel').forEach(panel=>{panel.hidden=panel.id!==id});}
