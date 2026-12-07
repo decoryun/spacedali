@@ -14,7 +14,7 @@ h1{font-size:clamp(40px,8vw,86px);line-height:.95;letter-spacing:-.06em;margin:1
 .subtitle{color:var(--muted);font-size:13px;letter-spacing:.12em}
 .menu-toggle{position:absolute;right:0;top:0;border:1px solid var(--line);background:transparent;color:var(--fg);padding:10px 14px;cursor:pointer}
 .menu{position:absolute;z-index:10;right:0;top:48px;background:#141414;border:1px solid var(--line);padding:10px;min-width:210px}
-.menu[hidden]{display:none}.menu a{display:block;color:var(--fg);text-decoration:none;padding:10px 12px}.menu a:hover{color:var(--accent)}
+.menu[hidden]{display:none}.menu a,.menu span{display:block;color:var(--fg);text-decoration:none;padding:10px 12px}.menu a:hover{color:var(--accent)}.menu span[aria-disabled="true"]{color:var(--muted)}
 .tabs{display:flex;border-block:1px solid var(--line);margin-bottom:38px}
 .tabs button{flex:1;background:none;border:0;color:var(--muted);font-weight:bold;letter-spacing:.1em;padding:18px 4px;cursor:pointer}
 .tabs button[aria-selected="true"]{color:var(--accent);border-bottom:2px solid var(--accent)}
@@ -22,18 +22,11 @@ h1{font-size:clamp(40px,8vw,86px);line-height:.95;letter-spacing:-.06em;margin:1
 .entry{padding:24px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:140px 1fr;gap:18px}
 .entry-date{color:var(--muted);font-size:12px}
 .entry-title{font-size:20px;margin:0 0 12px}
+.entry-link{display:inline-block;margin-top:12px;color:var(--accent)}
 .entry-text{color:#ccc;line-height:1.75;white-space:pre-wrap;margin:0}
-.info-section{border-top:1px solid var(--line);margin-top:36px;padding-top:16px}
-.info-section p{color:#ccc;line-height:1.7}
 @media(max-width:600px){.entry{grid-template-columns:1fr;gap:8px}}.placeholder{color:var(--muted);padding:30px 0;min-height:150px}
-.work{border-bottom:1px solid var(--line);padding:20px 0}.work h2{font-size:20px;margin:0 0 16px}
-.work-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.media-placeholder{aspect-ratio:16/9;background:#222;display:grid;place-items:center;color:var(--muted);font-size:13px}
-.work p{margin:0;line-height:1.7;color:#ccc}
-.video-section{margin-top:60px;border-top:1px solid var(--line);padding-top:24px}
-.video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 footer{margin-top:70px;border-top:1px solid var(--line);padding-top:20px;font-size:11px;color:var(--muted)}
-@media(max-width:600px){main{padding-top:35px}.tabs button{font-size:11px;letter-spacing:0}.work-layout{grid-template-columns:1fr}.video-grid{grid-template-columns:1fr}}
+@media(max-width:600px){main{padding-top:35px}.tabs button{font-size:11px;letter-spacing:0}}
 </style>
 </head>
 <body>
@@ -42,8 +35,8 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding-top:20px;font-si
 <div class="kicker">OFFICIAL WEBSITE</div>
 <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="メニューを開く">☰</button>
 <nav class="menu" id="site-menu" aria-label="サイトメニュー" hidden>
-<a href="#about">about SPACE DALI</a><a href="#member">MEMBER</a>
-<a href="#news">NEWS</a><a href="#live">LIVE</a><a href="#release">RELEASE</a><a href="#works">WORKS</a><a href="#contact">CONTACT</a>
+<span aria-disabled="true">about SPACE DALI</span><span aria-disabled="true">MEMBER</span>
+<a href="#news">NEWS</a><a href="#live">LIVE</a><a href="#release">RELEASE</a><a href="#works">WORKS</a><span aria-disabled="true">CONTACT</span>
 </nav>
 <h1>SPACE DALI</h1><div class="subtitle">SOUND / IMAGE / SPACE</div>
 </header>
@@ -57,21 +50,38 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding-top:20px;font-si
 <section class="panel" role="tabpanel" id="live" hidden></section>
 <section class="panel" role="tabpanel" id="release" hidden></section>
 <section class="panel" role="tabpanel" id="works" hidden>
-<article class="work"><h2>作品タイトル（レイアウト確認用）</h2>
-<div class="work-layout"><div class="media-placeholder">作品の再生・表示エリア</div>
-<div><p>作品コメントを表示する領域。左に作品、右にコメントを配置する。</p>
-<p style="color:var(--muted);font-size:12px;margin-top:16px">CREATOR / 公開日</p></div></div></article>
-</section>
-<section class="video-section" aria-label="VIDEO"><h2>VIDEO</h2>
-<div class="video-grid"><div class="media-placeholder">VIDEO 1</div><div class="media-placeholder">VIDEO 2</div><div class="media-placeholder">VIDEO 3</div></div>
+<p class="placeholder">作品情報は準備中です。</p>
 </section>
 <footer>SPACE DALI © <span id="year"></span> | ver.0.1</footer>
 </main>
 <script>
 
-const CONTENTS=[
- {category:"news",date:"2026-12-28",title:"12月28日 ライブ出演",content:"SPACE DALIが12月28日にライブに出演します。会場・出演時間はLIVEをご確認ください。"},
- {category:"live",date:"2026-12-28",title:"鳴り響く / SPACE DALI 出演",content:"2026年12月28日（月）\n会場：LIVE rise（山口県周南市新町2-27-1 ダイヤビルB1F）\nOPEN 18:00\nSPACE DALI 出演予定 18:30〜19:00\n※出演時間は変更となる場合があります。"}
+const LIVE = {
+ date: "2026-12-28",
+ title: "鳴り響く / SPACE DALI 出演",
+ venue: "LIVE rise（山口県周南市新町2-27-1 ダイヤビルB1F）",
+ doors: "18:00",
+ appearance: "18:30〜19:00"
+};
+const todayJst = new Intl.DateTimeFormat("sv-SE", {
+ timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit"
+}).format(new Date());
+const pastDate = todayJst > LIVE.date;
+const CONTENTS = [
+ ...(!pastDate ? [{
+  category: "news", date: LIVE.date, title: `${Number(LIVE.date.slice(5,7))}月${Number(LIVE.date.slice(8,10))}日 ライブ出演`,
+  content: "会場・出演時間はLIVEをご確認ください。", details: "live"
+ }] : []),
+ {
+  category: "live", date: LIVE.date,
+  title: pastDate ? `過去の日程｜${LIVE.title}` : LIVE.title,
+  content: [
+   `会場：${LIVE.venue}`,
+   `OPEN ${LIVE.doors}`,
+   `SPACE DALI 出演予定 ${LIVE.appearance}`,
+   ...(pastDate ? ["告知時点の日程です。"] : ["※出演時間は変更となる場合があります。"])
+  ].join("\n")
+ }
 ];
 function showEntries(category){
  const target=document.getElementById(category);target.replaceChildren();
@@ -83,20 +93,42 @@ function showEntries(category){
  const body=document.createElement('div');
  const title=document.createElement('h2');title.className='entry-title';title.textContent=entry.title;
  const text=document.createElement('p');text.className='entry-text';text.textContent=entry.content;
- body.append(title,text);article.append(date,body);target.append(article);
+ body.append(title,text);
+ if(entry.details==="live"){
+  const link=document.createElement('a');link.href='#live';link.className='entry-link';link.textContent='LIVEの詳細を見る';
+  link.addEventListener('click',event=>{event.preventDefault();selectTab('live',true);});
+  body.append(link);
+ }
+ article.append(date,body);target.append(article);
  }
 }
-['news','live','release'].forEach(showEntries);
+
 
 const tabs=[...document.querySelectorAll('[data-tab]')];
-function selectTab(id){tabs.forEach(button=>button.setAttribute('aria-selected',String(button.dataset.tab===id)));
+function selectTab(id,focus=false){tabs.forEach(button=>{const active=button.dataset.tab===id;button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1;if(active&&focus)button.focus();});
 document.querySelectorAll('.panel').forEach(panel=>{panel.hidden=panel.id!==id});}
-tabs.forEach(button=>button.addEventListener('click',()=>selectTab(button.dataset.tab)));
+tabs.forEach((button,index)=>{
+ button.id=`tab-${button.dataset.tab}`;
+ document.getElementById(button.dataset.tab).setAttribute('aria-labelledby',button.id);
+ button.addEventListener('click',()=>selectTab(button.dataset.tab));
+ button.addEventListener('keydown',event=>{
+  const indices={ArrowRight:(index+1)%tabs.length,ArrowLeft:(index+tabs.length-1)%tabs.length,Home:0,End:tabs.length-1};
+  if(!Object.hasOwn(indices,event.key))return;
+  event.preventDefault();selectTab(tabs[indices[event.key]].dataset.tab,true);
+ });
+});
 const toggle=document.querySelector('#menu-toggle'),menu=document.querySelector('#site-menu');
 toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden));});
-menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{const id=link.hash.slice(1);
-if(['news','live','release','works'].includes(id))selectTab(id);
-menu.hidden=true;toggle.setAttribute('aria-expanded','false');}));
+menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',event=>{
+ event.preventDefault();selectTab(link.hash.slice(1),true);
+ menu.hidden=true;toggle.setAttribute('aria-expanded','false');
+}));
+document.addEventListener('keydown',event=>{
+ if(event.key!=='Escape'||menu.hidden)return;
+ menu.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.focus();
+});
+['news','live','release'].forEach(showEntries);
+selectTab(tabs.some(tab=>tab.dataset.tab===location.hash.slice(1))?location.hash.slice(1):'news');
 document.querySelector('#year').textContent=new Date().getFullYear();
 </script>
 </body>
