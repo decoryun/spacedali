@@ -1,89 +1,794 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SPACE DALI — OFFICIAL</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SPACE DALI | OFFICIAL WEBSITE</title>
 <style>
-:root { --bg:#080808; --fg:#f1f1f1; --muted:#8c8c8c; --line:#333; --accent:#d8ff38; }
-* { box-sizing:border-box; }
-body { margin:0; background:var(--bg); color:var(--fg); font-family:Arial, Helvetica, sans-serif; }
-main { width:min(900px, 92vw); margin:0 auto; padding:60px 0 100px; }
-header { margin-bottom:48px; }
-.kicker { font-size:12px; letter-spacing:.24em; color:var(--muted); }
-h1 { font-size:clamp(40px,8vw,86px); line-height:.95; letter-spacing:-.06em; margin:18px 0; }
-.subtitle { color:var(--muted); font-size:13px; letter-spacing:.12em; }
-nav { display:flex; border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin-bottom:38px; }
-nav button { flex:1; border:0; background:transparent; color:var(--muted); padding:18px 8px; cursor:pointer; font-weight:700; letter-spacing:.12em; font-size:14px; transition:.2s; }
-nav button:hover { color:var(--fg); }
-nav button.active { color:var(--accent); }
-nav button.active::after { content:""; display:block; width:22px; height:2px; background:var(--accent); margin:10px auto -12px; }
-#entries { min-height:260px; }
-.entry { padding:24px 0; border-bottom:1px solid var(--line); display:grid; grid-template-columns:140px 1fr; gap:20px; }
-.date { color:var(--muted); font-size:12px; letter-spacing:.08em; padding-top:4px; }
-.entry h2 { margin:0 0 12px; font-size:20px; letter-spacing:.02em; }
-.entry p { margin:0; line-height:1.75; color:#c7c7c7; white-space:pre-wrap; }
-.entry a { color:var(--accent); display:inline-block; margin-top:14px; font-size:13px; }
-.empty { color:var(--muted); padding:30px 0; }
-footer { margin-top:70px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:11px; letter-spacing:.15em; }
-@media(max-width:600px) { main{padding-top:35px;} .entry{grid-template-columns:1fr;gap:10px;} nav button{font-size:12px;padding:15px 5px;} }
+:root{--bg:#080808;--fg:#f1f1f1;--muted:#8c8c8c;--line:#333;--accent:#d8ff38}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:Arial,Helvetica,sans-serif}
+main{width:min(900px,92vw);margin:auto;padding:60px 0 40px}
+header{margin-bottom:48px;position:relative}.kicker{font-size:12px;letter-spacing:.24em;color:var(--muted)}
+h1{font-size:clamp(40px,8vw,86px);line-height:.95;letter-spacing:-.06em;margin:18px 0}
+.site-home{color:inherit;text-decoration:none}
+.site-home:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.menu-toggle{position:absolute;right:0;top:0;border:1px solid var(--line);background:transparent;color:var(--fg);padding:10px 14px;cursor:pointer}
+.menu{position:absolute;z-index:10;right:0;top:48px;background:#141414;border:1px solid var(--line);padding:10px;min-width:210px}
+.menu[hidden]{display:none}.menu a,.menu span{display:block;color:var(--fg);text-decoration:none;padding:10px 12px}.menu a:hover{color:var(--accent)}.menu span[aria-disabled="true"]{color:var(--muted)}
+.tabs{display:flex;border-block:1px solid var(--line);margin-bottom:8px}
+.tabs button{flex:1;background:none;border:0;color:var(--muted);font-weight:bold;letter-spacing:.1em;padding:18px 4px;cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--accent);border-bottom:2px solid var(--accent)}
+.panel[hidden]{display:none}
+.entry{padding:24px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:140px 1fr;gap:18px}
+.panel>.entry:first-child,.live-list>.entry:first-child{padding-top:8px}
+.live-list>.entry:last-child{border-bottom:0;padding-bottom:0}
+.live-detail .entry{padding-top:8px;border-bottom:0}
+.live-detail .entry-title,.catalog-detail .entry-title{font-size:clamp(22px,4vw,34px)}
+.live-detail .entry-title:focus,.catalog-detail .entry-title:focus{outline:none}
+.catalog-detail>.work-card{padding:8px 0 0;border-bottom:0}
+.live-detail-back{margin-top:24px}
+.entry-date{color:var(--muted);font-size:12px}
+.entry-title{font-size:20px;margin:0 0 12px}
+.work-card{padding:24px 0;border-bottom:1px solid var(--line)}
+.work-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.work-media{display:flex;align-items:center;justify-content:center;min-height:110px;padding:16px;text-align:center;border:1px solid var(--line);color:var(--accent);overflow-wrap:anywhere}
+.work-media img{display:block;width:100%;height:auto}
+.work-media.work-video-stage{position:relative;display:block;padding:0;min-height:0;margin:0}
+.release-links{display:flex;flex-wrap:wrap;gap:8px 16px}
+.release-links .entry-link{margin-top:0}
+.panel > article:last-child{border-bottom:0;padding-bottom:0}
+.feature-video{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+.video-more{display:flex;justify-content:flex-end;margin:8px 0 0}
+.video-more .entry-link{margin-top:0}
+.feature-video h2{font-size:16px;letter-spacing:.12em;margin-top:0}
+.feature-video .work-card{padding:0 0 12px;min-width:0}
+.video-topline{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.video-track{display:grid;grid-auto-flow:column;grid-auto-columns:min(60%,510px);gap:16px;overflow-x:auto;padding:3px 2px 14px;scrollbar-color:#7f8a5f #202020}
+.video-track .work-card{scroll-snap-align:start}
+@media (any-pointer:fine){.video-track{cursor:grab;user-select:none}}
+.video-track.is-dragging,.video-track.is-dragging *{cursor:grabbing!important}
+.video-stage{width:100%;aspect-ratio:16/9;position:relative;background:#141414;margin-bottom:14px;border:1px solid #3c3c3c;overflow:hidden}
+.video-stage iframe,.video-poster{width:100%;height:100%;position:absolute;inset:0;border:0}
+.video-poster{display:grid;place-items:center;padding:0;background:radial-gradient(ellipse at 70% 30%,#30391a,#13180e 74%);text-decoration:none;color:#fff;cursor:pointer;font:inherit}
+.video-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.video-poster::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.21);transition:background .18s}
+.video-play{position:relative;z-index:1;display:grid;place-items:center;width:clamp(52px,15vw,80px);aspect-ratio:1;border:2px solid rgba(255,255,255,.87);border-radius:50%;background:rgba(0,0,0,.18);color:white;transition:background .18s}
+.video-play::before{content:"";width:31%;height:39%;margin-left:10%;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.video-poster:hover .video-play,.video-poster:focus-visible .video-play{background:rgba(0,0,0,.5)}
+.video-poster:hover::after{background:rgba(0,0,0,.1)}
+@media(prefers-reduced-motion:reduce){.video-play,.video-poster::after{transition:none}}
+.video-poster:focus-visible{outline:3px solid var(--accent);outline-offset:-4px}
+.video-track:focus-visible{outline:2px solid var(--accent)}
+@media(max-width:600px){.video-track{grid-auto-columns:86%;gap:12px;scroll-snap-type:x proximity}}
+.feature-video .entry-title{font-size:18px}
+.review-note{color:var(--muted);font-size:12px;line-height:1.6}
+.work-meta{margin:0 0 10px;color:var(--muted);font-size:13px}
+@media(max-width:600px){.work-layout{grid-template-columns:minmax(0,1fr);gap:14px}}
+.entry-body{min-width:0}
+.entry-body.with-images{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:20px;align-items:start}
+.entry-images{display:grid;gap:12px;margin:0}
+.entry-images img{display:block;max-width:100%;height:auto}
+.entry-address{line-height:1.65;margin:0 0 12px}
+.entry-address a{color:var(--accent);text-underline-offset:3px;overflow-wrap:anywhere}
+@media(max-width:600px){.entry-body.with-images{grid-template-columns:minmax(0,1fr)}}
+.entry-link{display:inline-block;margin-top:12px;color:var(--accent)}
+.news-more-row{display:flex;justify-content:flex-end;margin:0}
+.action-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 6px;color:var(--fg);font:14px/1 ui-monospace,Consolas,monospace;text-decoration:none;white-space:nowrap}
+.action-link:hover,.action-link:focus-visible{color:var(--accent)}
+.action-link:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.news-more{min-width:62px;margin-top:0}
+.action-back{min-width:44px}
+.news-more-row .action-link{margin-top:0}
+.news-index-heading{font:14px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.1em;margin:4px 0 12px}
+.live-back-row{margin-top:12px}
+.live-actions{position:relative;display:inline-grid;grid-template-columns:repeat(2,44px);align-items:center;direction:ltr}
+.live-actions .action-link{width:44px;padding:0}
+.live-actions .action-prev{justify-content:flex-end;padding-right:9px}
+.live-actions .action-home{justify-content:flex-start;padding-left:9px}
+.live-actions-separator{position:absolute;inset-inline-start:50%;transform:translateX(-50%);font:14px/1 ui-monospace,Consolas,monospace;pointer-events:none}
+.entry-text{color:#ccc;line-height:1.75;white-space:pre-wrap;margin:0}
+.entry-text-link{color:var(--accent);text-decoration:underline;text-underline-offset:.18em;overflow-wrap:anywhere}
+.entry-text-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:600px){.entry{grid-template-columns:1fr;gap:8px}}.placeholder{color:var(--muted);padding:12px 0;margin:0}
+footer{margin-top:24px;border-top:1px solid var(--line);padding-top:16px;font-size:11px;color:var(--muted)}
+@media(max-width:600px){main{padding-top:35px}.tabs button{font-size:11px;letter-spacing:0}.video-more .entry-link{min-height:44px}.tabs{margin-bottom:4px}}
+
+/* Browser viewport only: never infer screen size from User-Agent. */
+@media (min-width: 1024px){
+ main{width:min(1200px, calc(100% - 80px))}
+ .video-track{grid-auto-columns:calc((100% - 16px)/2)}
+ .entry-text{max-inline-size:48em}
+ .entry-body.with-images{grid-template-columns:minmax(0,1fr) minmax(0,320px)}
+}
+.preview-admin{margin:0 0 20px;border:1px solid var(--line);background:#101010}
+.preview-admin>summary{cursor:pointer;padding:12px 15px;color:var(--accent);font-weight:bold}
+.preview-admin form{display:grid;gap:14px;padding:0 15px 15px}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.admin-grid label,.admin-files{display:grid;gap:5px;font-size:14px}
+.admin-grid .wide{grid-column:1/-1}
+.preview-admin input:not([type=checkbox]),.preview-admin select,.preview-admin textarea{width:100%;min-width:0;box-sizing:border-box;background:#181818;color:var(--fg);border:1px solid #535353;padding:9px;font:inherit;color-scheme:dark}
+.admin-actions{display:flex;flex-wrap:wrap;gap:8px}
+.admin-actions button{font:inherit;padding:9px 13px;min-height:44px;background:#151515;color:var(--fg);border:1px solid #626262;cursor:pointer}
+.admin-actions button[type=submit]{background:var(--accent);color:#080808;border-color:var(--accent);font-weight:bold}
+.admin-note,.admin-status{margin:0;font-size:13px;line-height:1.55;color:#c0c0c0}
+.admin-files label,.admin-toggle{display:flex;align-items:center;gap:8px;min-height:32px}
+.admin-images{display:grid;gap:4px}.admin-images img{width:52px;height:38px;object-fit:contain}
+.admin-status:empty{display:none}
+@media(max-width:600px){.admin-grid{grid-template-columns:1fr}}
+.admin-section{margin:0 12px 10px;border:1px solid var(--line)}
+.admin-section>summary{padding:11px 14px;cursor:pointer}
+.admin-section form{padding-top:10px}
+.admin-note.catalog-note,.admin-status.catalog-status{padding:0 15px 10px;display:block}
+.admin-status.catalog-status:empty{display:none}
+.admin-actions button:disabled{opacity:.42;cursor:default}
+.admin-grid textarea{resize:vertical;min-height:72px}
+.work-card:target,.work-card:focus-visible{outline:1px solid var(--accent);outline-offset:4px;scroll-margin-top:12px}
+.catalog-thumb{max-width:150px;max-height:110px;object-fit:contain}
+.admin-grid label{min-width:0}
+@media(max-width:600px){.admin-files label{align-items:start;flex-direction:column}}
+.profile-panel{background:#090909;border-top:1px solid #383838;color:#eee;padding:clamp(16px,4vw,44px);min-width:0}
+.profile-topline{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.profile-heading{font-size:clamp(1.55rem,6vw,3rem);letter-spacing:.06em;margin:0 0 14px;overflow-wrap:anywhere}
+.profile-mark,.profile-role{font-family:monospace;color:#d8ff38;margin:0}
+.profile-lead{font-size:clamp(1rem,3vw,1.38rem);letter-spacing:.1em;margin:0 0 22px}
+.profile-copy{white-space:pre-wrap;color:#dedede;line-height:1.9;max-width:66ch;overflow-wrap:anywhere}
+.profile-members{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:16px}
+.profile-member{border:1px solid #353535;padding:18px;min-width:0}
+.profile-member h3{font-size:1.25rem;overflow-wrap:anywhere;margin:.5rem 0 .2rem}
+.profile-reading{margin:0 0 .7rem;color:#aaa;font-size:.82rem}
+.profile-art{display:block;width:auto;max-width:100%;max-height:420px;object-fit:contain;margin:0 0 1rem}
+.profile-links{display:flex;flex-wrap:wrap;gap:8px 14px}
+.profile-link,.profile-contact a{color:#d8ff38;text-underline-offset:4px;font-family:monospace}
+.profile-contact{font-family:monospace;overflow-wrap:anywhere}
+.profile-return{text-align:right;margin-bottom:0}
+#site-menu a[aria-disabled=true]{opacity:.45;pointer-events:none}
+
+.profile-page-body.has-profile-art{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr);align-items:start;gap:clamp(18px,4vw,48px)}
+.profile-page-copy{min-width:0}
+.profile-page-body.has-profile-art>.profile-art{width:100%;max-height:none;margin:0;object-fit:contain}
+.profile-links{display:flex;flex-flow:column nowrap;align-items:flex-start;gap:.25rem}
+.profile-links a{display:inline-flex;min-height:40px;align-items:center;gap:.65rem;overflow-wrap:anywhere}
+.profile-platform-icon{box-sizing:border-box;width:1.65rem;height:1.65rem;display:inline-grid;place-items:center;flex:0 0 1.65rem;border:1px solid #555;border-radius:.32rem;color:#eee;font:1rem/1 sans-serif;text-decoration:none}
+.profile-custom-icon{width:100%;height:100%;object-fit:contain;border-radius:inherit}
+.profile-icon-youtube{color:#ff5267}.profile-icon-niconico,.profile-icon-artist{color:#d8ff38}
+.profile-contact{padding:.7rem .8rem;background:#151515;line-height:1.65;border-left:2px solid #d8ff38}
+@media(max-width:640px){.profile-page-body.has-profile-art{grid-template-columns:minmax(0,1fr)}}
+
+/* MEMBER: social buttons sit on the right, not in a vertical list. */
+.profile-links{display:flex;flex-flow:row wrap;justify-content:flex-end;align-items:center;gap:.4rem;margin-top:1rem}
+.profile-links a{min-height:44px}
+.profile-links .profile-icon-only{min-width:44px;justify-content:center}
+.profile-links a:focus-visible{outline:2px solid #d8ff38;outline-offset:2px}
+.profile-contact-brand{font-size:clamp(1.18rem,3.8vw,1.55rem);font-weight:650;margin:.1rem 0 .85rem}
+#contact .profile-topline{flex-wrap:nowrap;gap:.65rem}
+#contact .profile-topline>.profile-mark{white-space:nowrap;margin-inline-start:auto}
+
+/* Let the grid stretch cards, then pin the social footer to each row's baseline. */
+.profile-member{display:flex;flex-direction:column}
+.profile-member .profile-links{margin-top:auto;padding-top:1rem}
+.profile-member .profile-links a{box-sizing:border-box;text-decoration:none;border:0;border-radius:2px;padding-inline:.55rem;background:transparent}
+.profile-member .profile-links a:is(:hover,:focus-visible){background:#202117;text-decoration:none}
+.profile-member .profile-links a.profile-icon-only{padding-inline:0}
+.profile-platform-icon{border:0;border-radius:0}
+.profile-icon-x.has-custom-icon{width:24px;height:24px;flex-basis:24px;padding:3px;background:#f0f0ed}
+.profile-icon-youtube.has-custom-icon{width:44px;height:38px;flex-basis:44px}
+.profile-contact{border-inline:2px solid #d8ff38}
+
+/* Keep both CONTACT rails around the text, not across the whole column. */
+.profile-contact{box-sizing:border-box;inline-size:fit-content;max-inline-size:100%}
+.profile-icon-niconico.has-custom-icon{width:34px;height:34px;flex-basis:34px}
+
 </style>
 </head>
 <body>
 <main>
 <header>
 <div class="kicker">OFFICIAL WEBSITE</div>
-<h1>SPACE DALI</h1>
-<div class="subtitle">SOUND / IMAGE / SPACE</div>
-</header>
-<nav aria-label="Content categories">
-<button class="active" data-tab="NEWS">NEWS</button>
-<button data-tab="LIVE">LIVE</button>
-<button data-tab="RELEASE">RELEASE</button>
+<button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="メニューを開く">☰</button>
+<nav class="menu" id="site-menu" aria-label="サイトメニュー" hidden>
+<a data-profile-nav="about" aria-disabled="true" tabindex="-1">about SPACE DALI</a><a data-profile-nav="member" aria-disabled="true" tabindex="-1">MEMBER</a>
+<a href="#news">NEWS</a><a href="#live">LIVE</a><a href="#release">RELEASE</a><a href="#works">WORKS</a><a data-profile-nav="contact" aria-disabled="true" tabindex="-1">CONTACT</a>
 </nav>
-<section id="entries" aria-live="polite"></section>
-<footer>SPACE DALI © <span id="year"></span></footer>
+<h1><a class="site-home" id="site-home" href="#news" aria-label="SPACE DALI：NEWSトップへ戻る">SPACE DALI</a></h1>
+</header>
+<p id="load-status" role="status" hidden></p>
+<div class="tabs" role="tablist" aria-label="コンテンツ">
+<button role="tab" aria-selected="true" aria-controls="news" data-tab="news">NEWS</button>
+<button role="tab" aria-selected="false" aria-controls="live" data-tab="live">LIVE</button>
+<button role="tab" aria-selected="false" aria-controls="release" data-tab="release">RELEASE</button>
+<button role="tab" aria-selected="false" aria-controls="works" data-tab="works">WORKS</button>
+</div>
+<section class="panel" role="tabpanel" id="news"></section>
+<section class="panel" role="tabpanel" id="live" hidden><div class="live-list" id="live-list"></div><div class="live-detail" id="live-detail" hidden></div></section>
+<section class="panel" role="tabpanel" id="release" hidden></section>
+<section class="panel" role="tabpanel" id="works" hidden>
+<p class="placeholder">作品情報は準備中です。</p>
+</section>
+<section class="feature-video" id="video" aria-labelledby="video-title" hidden>
+<h2 id="video-title">VIDEO</h2>
+<p class="review-note" id="video-hint">マウスで左右にドラッグできます。スマホでは横にスワイプ。</p>
+<div id="video-items" class="video-track" tabindex="0" role="region" aria-label="動画プレビュー" aria-describedby="video-hint"></div>
+<p class="video-more"><a class="entry-link action-link" href="#works" data-jump="works" aria-label="WORKS（作品一覧）を開く">[WORKS]</a></p>
+</section>
+<section class="panel profile-panel" aria-label="about SPACE DALI" id="about" hidden></section>
+<section class="panel profile-panel" aria-label="MEMBER" id="member" hidden></section>
+<section class="panel profile-panel" aria-label="CONTACT" id="contact" hidden></section>
+<footer>[SPACE DALI © 2026 | Version 1.00]</footer>
 </main>
 <script>
-// Google Sheets API (Apps Script) endpoint
-const API_URL = 'https://script.google.com/macros/s/AKfycbzCx3X4FVcjoRAlFIwk-CT35EhqXmf5EMBpMciPiYN3mz6DuVPCzuDgBJEhqE6hlLZS/exec';
-const entries = document.getElementById('entries');
-const buttons = [...document.querySelectorAll('nav button')];
-let DATA = [];
-let currentTab = 'NEWS';
 
-function render(tab) {
-  currentTab = tab;
-  const items = DATA.filter(item => String(item.category || '').toUpperCase() === tab)
-    .sort((a,b)=>String(b.date || '').localeCompare(String(a.date || '')));
-  entries.innerHTML = items.length ? items.map(item => `
-    <article class="entry"><div class="date">${escapeHTML(item.date || '')}</div><div>
-      <h2>${escapeHTML(item.title || '')}</h2><p>${escapeHTML(item.content || '')}</p>
-      ${item.url ? `<a href="${escapeAttr(item.url)}" target="_blank" rel="noopener noreferrer">MORE ↗</a>` : ''}
-    </div></article>`).join('') : '<div class="empty">NO INFORMATION</div>';
-  buttons.forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
+const DEFAULT_LIVE_EVENT = {
+ id: "2026-12-28-live-rise",
+ date: "2026-12-28",
+ title: "鳴り響く / SPACE DALI 出演",
+ venue: "LIVE rise",
+ address: "山口県周南市新町2-27-1 ダイヤビルB1F",
+ images: [],
+ doors: "18:00",
+ appearance: "18:30〜19:00",
+ newsEnabled: true
+};
+function normalizeDraft(raw){
+ if(!raw||typeof raw!=='object')return null;
+ const lengths={title:120,venue:100,address:180,appearance:80};
+ const id=raw.id??DEFAULT_LIVE_EVENT.id;
+ if(typeof id!=='string'||!/^[\w-]{1,80}$/.test(id))return null;
+ const result={id};
+ for(const [key,limit] of Object.entries(lengths)){
+  const value=typeof raw[key]==='string'?raw[key].trim():'';
+  if(!value||value.length>limit)return null;
+  result[key]=value;
+ }
+ if(typeof raw.date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(raw.date))return null;
+ const date=new Date(raw.date+'T00:00:00Z');
+ if(!Number.isFinite(+date)||date.toISOString().slice(0,10)!==raw.date)return null;
+ if(typeof raw.doors!=='string'||!/^([01]\d|2[0-3]):[0-5]\d$/.test(raw.doors))return null;
+ if(!Array.isArray(raw.images)||raw.images.length>3)return null;
+ if(!raw.images.every(i=>typeof i?.src==='string'&&i.src.length<=420000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(i.src)))return null;
+ const content=typeof raw.content==='string'?raw.content.trim().slice(0,2500):'';
+ return {...result,date:raw.date,doors:raw.doors,newsEnabled:raw.newsEnabled===true,content,
+  images:raw.images.map(i=>({src:i.src,alt:result.title+'の公演画像'}))};
 }
-function escapeHTML(s='') { return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function escapeAttr(s='') { return escapeHTML(s); }
-function loadData() {
-  entries.innerHTML = '<div class="empty">LOADING...</div>';
-  const callbackName = 'spaceDaliDataCallback';
-  window[callbackName] = function(data) {
-    DATA = Array.isArray(data) ? data : [];
-    render(currentTab);
-    delete window[callbackName];
-  };
-  const script = document.createElement('script');
-  script.src = API_URL + '?callback=' + callbackName + '&t=' + Date.now();
-  script.onerror = function() {
-    entries.innerHTML = '<div class="empty">DATA COULD NOT BE LOADED. PLEASE TRY AGAIN LATER.</div>';
-    delete window[callbackName];
-  };
-  document.head.appendChild(script);
+// NEWSのVIDEO欄だけの設定。0で非表示。WORKSの件数・並びには影響しない。
+const DEFAULT_NEWS_VIDEO_LIMIT = 3;
+const DEFAULT_NEWS_ITEM_LIMIT = 3;
+const SITE_SETTINGS = Object.freeze({ newsVideoLimit: DEFAULT_NEWS_VIDEO_LIMIT, newsItemLimit: DEFAULT_NEWS_ITEM_LIMIT });
+
+const jstDate = new Intl.DateTimeFormat("sv-SE", {
+ timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit"
+});
+const liveRoute=id=>'live/'+id;
+const beforeOrToday=event=>jstDate.format(new Date())<=event.date;
+const liveTitle=e=>beforeOrToday(e)?e.title:'過去の日程｜'+e.title;
+function showNews(index=false,settings={...SITE_SETTINGS,newsItemLimit:catalog.newsLimit??DEFAULT_NEWS_ITEM_LIMIT}){
+ const target=document.getElementById('news');
+ const rawLimit=settings.newsItemLimit;
+ const limit=Number.isSafeInteger(rawLimit)&&rawLimit>0?rawLimit:DEFAULT_NEWS_ITEM_LIMIT;
+ const list=catalog.news.filter(n=>n.visible&&n.date<=jstDate.format(new Date())).reverse().sort((a,b)=>b.date.localeCompare(a.date));
+ target.replaceChildren();
+ let focusTarget=null;
+ if(index){
+  const heading=document.createElement('h2');heading.className='news-index-heading';
+  heading.textContent='NEWS一覧';heading.tabIndex=-1;target.append(heading);focusTarget=heading;
+ }
+ for(const entry of index?list:list.slice(0,limit)){
+  const card=entryCard(entry);
+  const related=document.createElement('div');related.className='release-links';
+  for(const [key,label,items] of [['live','LIVE',catalog.live],['works','WORKS',catalog.works],['release','RELEASE',catalog.release]]){
+   const item=items.find(r=>r.id===entry.refs?.[key]&&(key==='live'||r.visible));
+   if(item)related.append(routeLink('['+label+']',key+'/'+item.id,label+'：'+item.title));
+  }
+  if(related.children.length)card.querySelector('.entry-body > div').append(related);
+  target.append(card);
+ }
+ if(!index&&list.length>limit){
+  const row=document.createElement('p');row.className='news-more-row';
+  const more=routeLink('[ … ]','news/archive');
+  more.classList.add('news-more');more.id='news-more';more.setAttribute('aria-label','NEWS一覧を開く');row.append(more);target.append(row);
+ }else if(index){
+  appendRightLink(target,backLink('news','ニューストップへ戻る'));
+ }
+ return focusTarget;
 }
-buttons.forEach(b=>b.addEventListener('click',()=>render(b.dataset.tab)));
-document.getElementById('year').textContent = new Date().getFullYear();
-loadData();
+function showEntries(category){
+ if(category==='news')return showNews(location.hash==='#news/archive');
+ const target=document.getElementById(category==='live'?'live-list':category);
+ const upcoming=catalog.live.filter(beforeOrToday).sort((a,b)=>a.date.localeCompare(b.date));
+ const history=catalog.live.filter(e=>!beforeOrToday(e)).sort((a,b)=>b.date.localeCompare(a.date));
+ const list=[...upcoming,...history].map(e=>({date:e.date,title:liveTitle(e),content:e.venue,route:liveRoute(e.id)}));
+ target.replaceChildren();
+ if(!list.length){const p=document.createElement('p');p.className='placeholder';p.textContent='情報は準備中です。';target.append(p);return;}
+ for(const entry of list)target.append(entryCard(entry));
+}
+function appendRightLink(parent,link,extra=''){
+ const row=document.createElement('p');row.className='news-more-row'+(extra?' '+extra:'');row.append(link);parent.append(row);
+}
+function routeLink(label,route,accessibleName){
+ const link=document.createElement('a');link.href='#'+route;link.className='entry-link action-link';link.textContent=label;
+ if(accessibleName)link.setAttribute('aria-label',accessibleName);
+ link.addEventListener('click',event=>{
+  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();selectTab(route,true,true);
+ });
+ return link;
+}
+function backLink(route,label){
+ const link=routeLink('[<]',route,label);link.classList.add('action-back');link.title=label;return link;
+}
+function showLiveDetail(event){
+ const detail=document.getElementById('live-detail');detail.replaceChildren(
+  entryCard({date:event.date,title:liveTitle(event),venue:event.venue,address:event.address,images:event.images,
+   content:[`OPEN ${event.doors}`,`SPACE DALI 出演予定 ${event.appearance}`,
+    beforeOrToday(event)?'※出演時間は変更となる場合があります。':'告知時点の日程です。'].join('\n')+(event.content?'\n\n'+event.content:'')}));
+ return appendDetailNav(detail,'live','公演');
+}
+function appendDetailNav(detail,category,label){
+ const nav=document.createElement('nav');nav.className='news-more-row live-back-row';nav.setAttribute('aria-label',label+'詳細から移動');
+ const group=document.createElement('span');group.className='live-actions';
+ const backLabel=category.toUpperCase()+'一覧へ戻る';
+ const back=routeLink('[<',category,backLabel);back.classList.add('action-prev');back.title=backLabel;
+ const sep=document.createElement('span');sep.className='live-actions-separator';sep.setAttribute('aria-hidden','true');sep.textContent=' | ';
+ const home=routeLink('⌂]','news','NEWSトップへ戻る');home.classList.add('action-home');home.title='NEWSトップへ戻る';
+ group.append(back,sep,home);nav.append(group);detail.append(nav);
+ const heading=detail.querySelector('h2');heading.tabIndex=-1;return heading;
+}
+function entryCard(entry){
+ const article=document.createElement('article');article.className='entry';
+ const date=document.createElement('span');date.className='entry-date';date.textContent=entry.date;
+ const body=document.createElement('div');body.className='entry-body';
+ const copy=document.createElement('div');body.append(copy);
+ const title=document.createElement('h2');title.className='entry-title';title.textContent=entry.title;
+ const text=document.createElement('p');text.className='entry-text';renderBodyLinks(text,entry.content??'');
+ copy.append(title);
+ if(entry.address){
+  const address=document.createElement('p');address.className='entry-address';
+  const map=document.createElement('a');
+  map.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(entry.venue+' '+entry.address);
+  map.textContent=entry.address;
+  map.target='_blank';map.rel='noopener noreferrer';
+  map.setAttribute('aria-label',entry.address+'（Google マップを新しいタブで開く）');map.title='Google マップを新しいタブで開く';
+  address.append('会場：'+entry.venue+'（',map,'）');
+  copy.append(address);
+ }
+ copy.append(text);
+ if(entry.route)copy.append(routeLink('[Details]',entry.route,'Details：'+entry.title+'の公演詳細を見る'));
+ const images=(entry.images??[]).filter(image=>image?.src).slice(0,3);
+ if(images.length){
+  body.className+=' with-images';
+  const gallery=document.createElement('div');gallery.className='entry-images';
+  for(const image of images){
+   const img=document.createElement('img');img.src=image.src;img.alt=image.alt??'';
+   img.loading='lazy';img.decoding='async';
+   img.addEventListener('error',()=>{
+    img.remove();
+    if(!gallery.children.length){gallery.remove();body.className='entry-body';}
+   });
+   gallery.append(img);
+  }
+  body.append(gallery);
+ }
+ article.append(date,body);return article;
+}
+
+
+function showReleases(item=null){
+ const panel=document.getElementById('release');
+ panel.replaceChildren();
+ panel.classList.toggle('catalog-detail',!!item);
+ for(const r of item?[item]:catalog.release.filter(r=>r.visible)){
+  const article=document.createElement('article');article.className='work-card';article.id='release-item-'+r.id;article.tabIndex=-1;
+  const body=document.createElement('div');body.className='entry-body';
+  const info=document.createElement('div');body.append(info);
+  const title=document.createElement('h2');title.className='entry-title';title.textContent=r.title;
+  const credit=document.createElement('p');credit.className='work-meta';credit.textContent=r.credit+(r.date?' / '+r.date:'');
+  const links=document.createElement('div');links.className='release-links';
+  for(const service of r.links){
+   const link=document.createElement('a');link.className='entry-link action-link';link.textContent='[Stream / Buy]';
+   link.setAttribute('aria-label','Stream / Buy：'+r.title+'の配信・購入先を見る（新しいタブ）');
+   link.href=service.url;link.target='_blank';link.rel='noopener noreferrer';links.append(link);
+  }
+  info.append(title,credit,links);
+  if(r.image?.src){
+   const holder=document.createElement('div');holder.className='entry-images';
+   const img=document.createElement('img');img.src=r.image.src;img.alt=r.image.alt??r.title+'のジャケット';img.loading='lazy';
+   img.addEventListener('error',()=>{holder.remove();body.className='entry-body';});
+   holder.append(img);body.append(holder);body.className+=' with-images';
+  }
+  article.append(body);panel.append(article);
+ }
+ return item?appendDetailNav(panel,'release','配信'):null;
+}
+function youtubeId(value){
+ try {
+  const u=new URL(value);
+  if(u.protocol!=='https:'||u.username||u.password||u.port)return null;
+  if(!['youtu.be','www.youtube.com','youtube.com','m.youtube.com','www.youtube-nocookie.com'].includes(u.hostname))return null;
+  const p=u.pathname.split('/').filter(Boolean);
+  const id=u.hostname==='youtu.be'?(p.length===1?p[0]:null):u.pathname==='/watch'?u.searchParams.get('v'):p.length===2&&['shorts','embed','live'].includes(p[0])?p[1]:null;
+  return /^[A-Za-z0-9_-]{11}$/.test(id??'')?id:null;
+ }catch{return null}
+}
+function mediaActionLabel(work){
+ if(youtubeId(work.url))return '[YouTube]';
+ try{if(['nicovideo.jp','www.nicovideo.jp','nico.ms'].includes(new URL(work.url).hostname))return '[niconico]';}catch{}
+ return '[Open WORK]';
+}
+function playMark(){
+ const mark=document.createElement('span');mark.className='video-play';mark.setAttribute('aria-hidden','true');return mark;
+}
+function getNewsVideos(){return catalog.videoIds.map(id=>catalog.works.find(w=>w.id===id)).filter(Boolean).slice(0,catalog.limit);}
+function showTopVideo(){
+ const target=document.getElementById('video-items');
+ const videos=getNewsVideos();
+ target.replaceChildren();
+ let active=null;
+ for(const work of videos){
+  const card=document.createElement('article');card.className='work-card';
+  const stage=document.createElement('div');stage.className='video-stage';
+  const id=youtubeId(work.url);
+  const poster=document.createElement(id?'button':'a');poster.className='video-poster';
+  if(id)poster.type='button';else{poster.href=work.url;poster.target='_blank';poster.rel='noopener noreferrer';}
+  const action=playMark();
+  poster.setAttribute('aria-label',work.title+(id?'：このページで再生':'：ニコニコで見る（新しいタブ）'));
+  const thumb=work.image?.src??(id?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':null);
+  if(thumb){const img=document.createElement('img');img.alt='';img.loading='lazy';img.decoding='async';img.src=thumb;img.addEventListener('error',()=>img.remove());poster.append(img);}
+  poster.append(action);stage.append(poster);
+  if(id)poster.addEventListener('click',()=>{
+   if(active)active.stage.replaceChildren(active.poster);
+   const iframe=document.createElement('iframe');
+   iframe.title=work.title+'（YouTube）';iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+   iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';
+   iframe.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1';
+   stage.replaceChildren(iframe);active={stage,poster};iframe.focus();
+  });
+  const title=document.createElement('h3');title.className='entry-title';title.textContent=work.title;
+  const credit=document.createElement('p');credit.className='work-meta';credit.textContent=work.creator+' / '+work.credit;
+  const watch=document.createElement('a');watch.className='entry-link action-link';watch.href=work.url;watch.textContent=mediaActionLabel(work);
+  watch.setAttribute('aria-label',watch.textContent.slice(1,-1)+'：'+work.title+'（新しいタブ）');
+  watch.target='_blank';watch.rel='noopener noreferrer';
+  card.append(stage,title,credit,watch);target.append(card);
+ }
+ document.getElementById('video').dataset.hasVideos=String(videos.length>0);
+}
+function setupVideoScroll(){
+ const target=document.getElementById('video-items');
+ // Keep native horizontal gestures, zoom and vertical page scrolling at either end.
+ target.addEventListener('wheel',event=>{
+  if(event.defaultPrevented||event.ctrlKey||event.shiftKey||event.deltaX!==0||!event.deltaY||!event.cancelable)return;
+  const end=target.scrollWidth-target.clientWidth;
+  if(end<=1||(event.deltaY<0&&target.scrollLeft<=1)||(event.deltaY>0&&target.scrollLeft>=end-1))return;
+  const unit=event.deltaMode===1?16:event.deltaMode===2?target.clientWidth:1;
+  event.preventDefault();target.scrollLeft+=event.deltaY*unit;
+ },{passive:false});
+ let drag=null,suppressClick=false;
+ target.addEventListener('pointerdown',event=>{
+  if(event.pointerType!=='mouse'||event.button!==0)return;
+  suppressClick=false;
+  const rect=target.getBoundingClientRect();
+  if(event.target.closest?.('iframe')||target.scrollWidth<=target.clientWidth||event.clientY>=rect.top+target.clientHeight||
+    (event.target===target&&event.clientY>=rect.bottom-15))return;
+  drag={id:event.pointerId,x:event.clientX,y:event.clientY,left:target.scrollLeft,active:false};
+ });
+ window.addEventListener('pointermove',event=>{
+  if(!drag||event.pointerId!==drag.id)return;
+  if((event.buttons&1)===0){finish(event);return;}
+  const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
+  if(!drag.active){
+   if(Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>7){drag=null;return;}
+   if(Math.abs(dx)<7)return;
+   drag.active=true;suppressClick=true;
+   target.setPointerCapture?.(event.pointerId);target.classList.add('is-dragging');
+  }
+  if(event.cancelable)event.preventDefault();
+  target.scrollLeft=drag.left-dx;
+ });
+ function finish(event){
+  if(!drag||(typeof event.pointerId==='number'&&event.pointerId!==drag.id))return;
+  const id=drag.id;
+  drag=null;target.classList.remove('is-dragging');
+  if(target.hasPointerCapture?.(id))target.releasePointerCapture(id);
+ }
+ window.addEventListener('pointerup',finish);
+ window.addEventListener('pointercancel',finish);
+ window.addEventListener('blur',finish);
+ target.addEventListener('lostpointercapture',finish);
+ target.addEventListener('dragstart',event=>{if(drag)event.preventDefault();});
+ target.addEventListener('click',event=>{
+  if(!suppressClick||event.detail===0)return;
+  suppressClick=false;event.preventDefault();event.stopImmediatePropagation();
+ },true);
+}
+function renderBodyLinks(container, text){
+ const pattern=/https?:\/\/[^\s<>"'`\u0000-\u001f\u007f、。！？；，）］｝」』】〉》]+/giu;
+ let cursor=0;
+ for(const match of text.matchAll(pattern)){
+  if(match.index>0&&/[A-Za-z0-9_+:/.-]/u.test(text[match.index-1]))continue;
+  let label=match[0].replace(/[.,;!?]+$/u,'');
+  for(const [left,right] of [['(',')'],['[',']'],['{','}']]){
+   const excess=()=>label.split(right).length>label.split(left).length;
+   while(label.endsWith(right)&&excess())label=label.slice(0,-1);
+  }
+  let dest;
+  try{dest=new URL(label);}catch{continue;}
+  if(!['https:','http:'].includes(dest.protocol)||!dest.hostname||dest.username||dest.password)continue;
+  container.append(document.createTextNode(text.slice(cursor,match.index)));
+  const link=document.createElement('a');link.className='work-description-link';
+  link.href=dest.href;link.textContent=label;link.target='_blank';link.rel='noopener noreferrer';
+  container.append(link);
+  cursor=match.index+label.length;
+ }
+ container.append(document.createTextNode(text.slice(cursor)));
+}
+function showWorks(item=null){
+ const panel=document.getElementById('works');
+ panel.replaceChildren();
+ panel.classList.toggle('catalog-detail',!!item);
+ for(const work of item?[item]:catalog.works.filter(w=>w.visible)){
+  const card=document.createElement('article');card.className='work-card';card.id='works-item-'+work.id;card.tabIndex=-1;
+  const title=document.createElement('h2');title.className='entry-title';title.textContent=work.title;
+  const layout=document.createElement('div');layout.className='work-layout';
+  const label=mediaActionLabel(work), media=document.createElement(work.url?'a':'div');if(work.url)media.href=work.url;
+  const isVideo=label==='[YouTube]'||label==='[niconico]';
+  const holder=isVideo?document.createElement('div'):media;
+  if(isVideo){
+   holder.className='work-media video-stage work-video-stage';media.className='video-poster';
+   const platform=label.slice(1,-1);
+   media.setAttribute('aria-label',work.title+'：'+platform+'で見る');media.title=platform+'で見る';
+   const id=youtubeId(work.url);
+   const thumb=work.image?.src??(id?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':null);
+   if(thumb){
+    const img=document.createElement('img');img.src=thumb;img.alt='';img.loading='lazy';img.decoding='async';
+    img.addEventListener('error',()=>img.remove());media.append(img);
+   }
+   media.append(playMark());holder.append(media);
+  }else{
+   media.className='work-media';media.textContent=label;
+   media.setAttribute('aria-label',label.slice(1,-1)+'：'+work.title);
+   if(work.image?.src){
+    const img=document.createElement('img');img.src=work.image.src;img.alt=work.image.alt??work.title;img.loading='lazy';
+    img.addEventListener('error',()=>{media.textContent=label;});media.replaceChildren(img);
+   }
+  }
+  const info=document.createElement('div');
+  const credit=document.createElement('p');credit.className='work-meta';
+  credit.textContent=[work.creator,work.credit,work.preview?'掲載候補（確認用）':''].filter(Boolean).join(' / ');
+  const summary=document.createElement('p');summary.className='entry-text';renderBodyLinks(summary,work.description);
+  info.append(credit,summary);layout.append(holder,info);card.append(title,layout);panel.append(card);
+ }
+ return item?appendDetailNav(panel,'works','作品'):null;
+}
+const profileNames={about:'ABOUT SPACE DALI',member:'MEMBER',contact:'CONTACT'};
+const profileNode=(tag,value,cls='')=>{const x=document.createElement(tag);x.textContent=value??'';if(cls)x.className=cls;return x;};
+function profilePicture(src,desc){
+ if(typeof src!=='string'||!src)return null;
+ try{const u=new URL(src);if(!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(src)&&(u.protocol!=='https:'||u.username||u.password||u.port))return null;}catch{return null;}
+ const img=profileNode('img','','profile-art');img.src=src;img.alt=desc??'';img.loading='lazy';img.referrerPolicy='no-referrer';img.addEventListener('error',()=>img.remove());return img;
+}
+function profileExternal(label,href,email=false){
+ if(!href)return null;
+ const a=profileNode('a','['+label+']','profile-link');
+ if(email){if(!/^[A-Za-z0-9_+.%'-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(href))return null;a.href='mailto:'+href;return a;}
+ try{const u=new URL(href);if(u.protocol!=='https:'||u.username||u.password||u.port)return null;a.href=u.href;}catch{return null;}
+ a.target='_blank';a.rel='noopener noreferrer';return a;
+}
+function applyProfilePlatformIcon(link,key,label,src){
+ const glyphs={x:'𝕏',youtube:'▶',niconico:'▣'};
+ if(key==='tiktok')return;
+ const makeIcon=()=>{
+  const icon=profileNode('span',glyphs[key]??'','profile-platform-icon profile-icon-'+key);
+  icon.setAttribute('aria-hidden','true');return icon;
+ };
+ const showIcon=icon=>{link.replaceChildren(icon);link.setAttribute('aria-label',label);link.title=label;link.classList.add('profile-icon-only');};
+ if(!src){if(glyphs[key])showIcon(makeIcon());return;}
+ const allowedPng=typeof src==='string'&&src.length<=280000&&/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(src);
+ const pic=allowedPng?profileNode('img'):profilePicture(src,'');
+ if(allowedPng){pic.src=src;pic.alt='';}
+ if(!pic)return;
+ pic.className='profile-custom-icon';
+ const show=()=>{const icon=makeIcon();icon.classList.add('has-custom-icon');icon.replaceChildren(pic);showIcon(icon);};
+ if(pic.complete&&pic.naturalWidth)show();
+ else pic.addEventListener('load',show,{once:true});
+ pic.addEventListener('error',()=>{link.textContent='['+label+']';link.removeAttribute('aria-label');link.removeAttribute('title');link.classList.remove('profile-icon-only');},{once:true});
+}
+function refreshProfileNav(data){
+ for(const a of document.querySelectorAll('[data-profile-nav]')){
+  const key=a.dataset.profileNav;
+  if(data?.[key]){a.href='#'+key;a.removeAttribute('aria-disabled');a.removeAttribute('tabindex');}
+  else{a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.tabIndex=-1;}
+ }
+}
+function showProfile(key,data){
+ const panel=document.getElementById(key);
+ panel.replaceChildren();
+ const page=data?.[key];
+ const h=profileNode('h2',page?.heading||profileNames[key],'profile-heading');h.tabIndex=-1;
+ const topline=profileNode('div','','profile-topline');topline.append(h);if(page?.mark)topline.append(profileNode('p',page.mark,'profile-mark'));
+ const box=profileNode('div','','profile-page-body'), copy=profileNode('div','','profile-page-copy');
+ const photo=profilePicture(page?.image,page?.imageAlt);
+ if(photo&&key!=='member'){box.classList.add('has-profile-art');box.append(photo);photo.addEventListener('error',()=>box.classList.remove('has-profile-art'));}
+ box.append(copy);panel.append(box);copy.append(topline);
+ if(page?.lead)copy.append(profileNode('p',page.lead,key==='contact'?'profile-lead profile-contact-brand':'profile-lead'));
+ if(!page)copy.append(profileNode('p','準備中です。','profile-copy'));
+ if(page?.body)copy.append(profileNode('p',page.body,'profile-copy'));
+ if(photo&&key==='member')copy.append(photo);
+ if(key==='member'&&page){
+  const list=profileNode('div','','profile-members');copy.append(list);
+  for(const m of (data.members??[])){
+   const card=profileNode('article','','profile-member');list.append(card);
+   card.append(profileNode('h3',m.name));
+   const pic=profilePicture(m.image,m.imageAlt);if(pic)card.append(pic);
+   if(m.reading)card.append(profileNode('p',m.reading,'profile-reading'));
+   if(m.roles)card.append(profileNode('p',m.roles,'profile-role'));
+   if(m.bio)card.append(profileNode('p',m.bio,'profile-copy'));
+   const links=profileNode('div','','profile-links');
+   for(const [field,label] of [['x','X'],['youtube','YouTube'],['niconico','niconico'],['artist','Artist Page'],['instagram','Instagram'],['tiktok','TikTok'],...Array.from({length:4},(_,n)=>['link'+(n+1),m['link'+(n+1)+'Label']||'Link '+(n+1)])]){
+    let caption=label;
+    if(field==='artist'){try{const u=new URL(m[field]);if(['www.tunecore.co.jp','tunecore.co.jp'].includes(u.hostname)&&u.pathname.startsWith('/artists/'))caption='TuneCore';}catch{}}
+    const a=profileExternal(caption,m[field]);if(a){applyProfilePlatformIcon(a,field,caption,page[field+'Icon']);links.append(a);}
+   }
+   if(links.children.length)card.append(links);
+  }
+ }
+ if(key==='contact'&&page?.email){
+  const a=profileExternal(page.email,page.email,true);
+  if(a){a.textContent=page.email;const line=profileNode('p','','profile-contact');line.append('[Contact.Person] -> ',page.person?page.person+' ':'','("',a,'");');copy.append(line);}
+ }
+ const nav=profileNode('p','','profile-return');
+ nav.append(routeLink('[⌂]','news','NEWSトップへ戻る'));panel.append(nav);
+ return h;
+}
+
+const tabs=[...document.querySelectorAll('[data-tab]')];
+function selectTab(route,focus=false,writeHash=false){
+ const event=route.startsWith('live/')?catalog.live.find(e=>liveRoute(e.id)===route):null;
+ const [category,itemId,extra]=route.split('/');
+ const item=(category==='works'||category==='release')&&itemId&&extra===undefined
+  ?catalog[category].find(entry=>entry.visible&&entry.id===itemId):null;
+ const profileRoute=Object.hasOwn(profileNames,category)&&!itemId;
+ const id=profileRoute||tabs.some(tab=>tab.dataset.tab===category)?category:'news';
+ const newsIndex=route==='news/archive';
+ const fromNewsIndex=location.hash==='#news/archive';
+ const nextHash='#'+(event||newsIndex||item?route:id);
+ if(writeHash&&location.hash!==nextHash)history.pushState(null,'',nextHash);
+ tabs.forEach(button=>{const active=button.dataset.tab===id;button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1;if(active&&focus&&!event&&!item&&!newsIndex&&!fromNewsIndex)button.focus();});
+ document.querySelectorAll('.panel').forEach(panel=>{panel.hidden=panel.id!==id});
+ document.getElementById('live-list').hidden=!!event;
+ document.getElementById('live-detail').hidden=!event;
+ if(id==='news'){
+  const heading=showNews(newsIndex);
+  if(focus&&heading)heading.focus();
+  if(focus&&fromNewsIndex&&!newsIndex)(document.getElementById('news-more')??document.getElementById('tab-news')).focus();
+ }
+ const video=document.getElementById('video');video.hidden=id!=='news'||newsIndex||video.dataset.hasVideos!=='true';
+ if(event){const heading=showLiveDetail(event);if(focus)heading.focus();}
+ const heading=profileRoute?showProfile(id,catalog.profile):id==='works'?showWorks(item):id==='release'?showReleases(item):null;
+ if(focus&&heading)heading.focus();
+}
+tabs.forEach((button,index)=>{
+ button.id=`tab-${button.dataset.tab}`;
+ document.getElementById(button.dataset.tab).setAttribute('aria-labelledby',button.id);
+ button.addEventListener('click',()=>selectTab(button.dataset.tab,false,true));
+ button.addEventListener('keydown',event=>{
+  const indices={ArrowRight:(index+1)%tabs.length,ArrowLeft:(index+tabs.length-1)%tabs.length,Home:0,End:tabs.length-1};
+  if(!Object.hasOwn(indices,event.key))return;
+  event.preventDefault();selectTab(tabs[indices[event.key]].dataset.tab,true,true);
+ });
+});
+const toggle=document.querySelector('#menu-toggle'),menu=document.querySelector('#site-menu');
+document.getElementById('site-home').addEventListener('click',event=>{
+ if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ event.preventDefault();
+ menu.hidden=true;toggle.setAttribute('aria-expanded','false');
+ selectTab('news',false,true);
+ window.scrollTo({top:0,left:0});
+});
+toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden));});
+menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',event=>{
+ if(!link.hasAttribute('href'))return; event.preventDefault();selectTab(link.hash.slice(1),true,true);
+ menu.hidden=true;toggle.setAttribute('aria-expanded','false');
+}));
+document.addEventListener('keydown',event=>{
+ if(event.key!=='Escape'||menu.hidden)return;
+ menu.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.focus();
+});
+document.querySelectorAll('[data-jump]').forEach(link=>link.addEventListener('click',event=>{
+ event.preventDefault();selectTab(link.dataset.jump,true,true);
+}));
+const referenceFields={live:'refLive',works:'refWorks',release:'refRelease'};
+
+const isDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(+new Date(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
+const https=value=>{
+ try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port?u.href:null;}catch{return null;}
+};
+const localImage=value=>typeof value==='string'&&value.length<=420000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(value);
+const clip=(s,n)=>typeof s==='string'?s.trim().slice(0,n):'';
+function catalogRow(kind,r){
+ const id=String(r?.id??''),title=clip(r?.title,140);
+ if(!/^[\w-]{1,80}$/.test(id)||!title)throw Error('タイトルを入力してください。');
+ if(kind==='news'){
+  if(!isDate(r.date))throw Error('掲載日を確認してください。');
+  const refs=Object.fromEntries(Object.keys(referenceFields).map(k=>[k,/^[\w-]{1,80}$/.test(r.refs?.[k]??'')?r.refs[k]:'']));
+  return {id,title,date:r.date,content:clip(r.content,2500),visible:r.visible===true,refs};
+ }
+ const image=r.image?.src;
+ if(image&&!localImage(image)&&!https(image))throw Error('画像はJPG／PNGファイルかHTTPSのURLにしてください。');
+ const img=image?{src:localImage(image)?image:https(image)}:null;
+ const credit=clip(r.credit,100);
+ if(kind==='release'){
+  if(r.date&&!isDate(r.date))throw Error('配信日を確認してください。');
+  const links=(Array.isArray(r.links)?r.links:[]).map(x=>https(x?.url));
+  if(!links.length||links.length>8||links.includes(null))throw Error('配信先はHTTPSで1〜8件入力してください。');
+  return {id,title,credit,date:r.date||'',image:img,links:[...new Set(links)].map(url=>({url})),visible:r.visible===true};
+ }
+ const url=r.url?https(r.url):null;
+ if((r.url&&!url)||(!url&&!img))throw Error('作品のHTTPSのURLか画像を指定してください。');
+ const creator=clip(r.creator,100);
+ if(!creator)throw Error('作品の名義を入力してください。');
+ return {id,title,creator,credit,description:clip(r.description,2000),url,image:img,preview:r.preview===true,visible:r.visible===true};
+}
+const kinds=['news','works','release'];
+function validateCatalog(raw){
+ const legacy=!Array.isArray(raw.live);
+ const live=legacy?[legacyLive]:raw.live.map(normalizeDraft);
+ if(live.length>100||live.some(v=>!v)||new Set(live.map(v=>v.id)).size!==live.length)throw Error('公演データを確認してください。登録は100件までです。');
+ const result={live};
+ for(const k of kinds){
+  if(!Array.isArray(raw[k])||raw[k].length>100)throw Error('登録は各項目100件までです。');
+  const rows=k==='news'&&legacy&&legacyLive.newsEnabled&&!raw.news.some(r=>r?.id==='legacy-live-news')?
+   [...raw.news,{id:'legacy-live-news',date:jstDate.format(new Date())<legacyLive.date?jstDate.format(new Date()):legacyLive.date,title:legacyLive.title,content:legacyLive.venue+'｜出演予定 '+legacyLive.appearance,visible:true,refs:{live:legacyLive.id}}]:raw[k];
+  result[k]=rows.map(r=>catalogRow(k,r));
+  if(new Set(result[k].map(r=>r.id)).size!==result[k].length)throw Error('登録IDが重複しています。');
+ }
+ if(!Number.isInteger(raw.limit)||raw.limit<0||raw.limit>20)throw Error('VIDEO表示上限は0〜20本で指定してください。');
+ result.limit=raw.limit;
+ if(!Array.isArray(raw.videoIds))throw Error('VIDEOの並びが無効です。');
+ const eligible=new Set(result.works.filter(isVideoWork).map(w=>w.id));
+ result.videoIds=[...new Set(raw.videoIds)].filter(id=>eligible.has(id));
+ return result;
+}
+function isVideoWork(w){
+ if(youtubeId(w.url))return true;
+ try{const u=new URL(w.url);return ['www.nicovideo.jp','nicovideo.jp'].includes(u.hostname)&&/^\/watch\/(?:sm|so|nm)\d+\/?$/.test(u.pathname)||
+  u.hostname==='nico.ms'&&/^\/(?:sm|so|nm)\d+\/?$/.test(u.pathname);}catch{return false;}
+}
+let catalog={news:[],live:[],works:[],release:[],limit:0,videoIds:[]};
+function staticCatalog(raw){
+ if(!raw||raw.schema!==1||!['news','live','works','releases'].every(k=>Array.isArray(raw[k])))
+  throw Error('公開データの形式に対応していません。');
+ if(raw.news.some(x=>x?.visible===false)||raw.works.some(x=>x?.visible===false||x?.preview===true)||
+    raw.live.some(x=>x?.visible===false)||raw.releases.some(x=>x?.visible===false))
+  throw Error('公開対象外の行が含まれています。');
+ const assign=rows=>rows.map(x=>({...x,visible:true}));
+ const today=jstDate.format(new Date());
+ const news=assign(raw.news.filter(x=>x?.date<=today)).map(x=>({...x,refs:{...x.refs,release:x.refs?.releases??x.refs?.release}}));
+ const result=validateCatalog({live:raw.live,news,works:assign(raw.works),release:assign(raw.releases),
+  limit:raw.settings?.newsVideoLimit??DEFAULT_NEWS_VIDEO_LIMIT,videoIds:raw.videoIds??[]});
+ for(const article of result.news)for(const [kind,id] of Object.entries(article.refs)){
+  if(id&&!result[kind].some(row=>row.id===id))throw Error('NEWSの関連先が公開データにありません。');
+ }
+ result.newsLimit=raw.settings?.newsItemLimit??DEFAULT_NEWS_ITEM_LIMIT;
+ return result;
+}
+const restoreTab=()=>selectTab(location.hash.slice(1)||'news');
+function renderPublic(){
+ showEntries('live');showTopVideo();restoreTab();
+}
+const message=document.getElementById('load-status');
+function switchSnapshot(raw){
+ const next=staticCatalog(raw);
+ next.profile=raw.profile??null; catalog=next; refreshProfileNav(next.profile);
+ message.hidden=true;
+ renderPublic();
+}
+function warn(text){message.textContent=text;message.hidden=false;}
+setupVideoScroll();
+window.addEventListener('popstate',restoreTab);
+window.addEventListener('hashchange',restoreTab);
+fetch("https://space-dali-admin.nayutanekuto.workers.dev/public/spacedali_public.json",{cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(8000)})
+ .then(r=>{if(!r.ok)throw Error();return r.json();})
+ .then(switchSnapshot)
+ .catch(()=>warn('公開データを読み込めませんでした。時間をおいて再読み込みしてください。'));
 </script>
 </body>
 </html>
