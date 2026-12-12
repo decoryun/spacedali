@@ -179,6 +179,8 @@ footer{margin-top:24px;border-top:1px solid var(--line);padding-top:16px;font-si
 .profile-contact{box-sizing:border-box;inline-size:fit-content;max-inline-size:100%}
 .profile-icon-niconico.has-custom-icon{width:34px;height:34px;flex-basis:34px}
 
+.site-version{font:inherit;color:inherit;background:none;border:0;padding:0;line-height:inherit;cursor:pointer;touch-action:manipulation;user-select:none}
+.site-version:focus-visible{outline:1px solid currentColor;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -214,7 +216,8 @@ footer{margin-top:24px;border-top:1px solid var(--line);padding-top:16px;font-si
 <section class="panel profile-panel" aria-label="about SPACE DALI" id="about" hidden></section>
 <section class="panel profile-panel" aria-label="MEMBER" id="member" hidden></section>
 <section class="panel profile-panel" aria-label="CONTACT" id="contact" hidden></section>
-<footer>[SPACE DALI © 2026 | Version 1.00]</footer>
+<footer>[SPACE DALI © 2026 | <button class="site-version" id="site-version" type="button">Ver1.01</button>]</footer>
+<script src="site-creator/trigger.js" defer></script>
 </main>
 <script>
 
