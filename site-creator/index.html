@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SITE CREATOR | SPACE DALI</title>
+<style>
+:root{color-scheme:dark;--bg:#080909;--fg:#f1f0eb;--muted:#a7aaa5;--acid:#27e6ff;--line:#33362e;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.8 system-ui,sans-serif}a{color:inherit;text-underline-offset:.24em}a:hover,button:hover{color:var(--acid)}a:focus-visible,button:focus-visible{outline:2px solid var(--acid);outline-offset:4px}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}.wrap{width:min(100% - 2rem,54rem);margin:auto}header,footer{font-family:var(--mono);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0}header{border-bottom:1px solid var(--line)}header a{text-decoration:none;font-weight:800;letter-spacing:.12em}header span,footer,.marker{color:var(--muted)}header span{font-size:.875rem}.top{min-height:clamp(19rem,62svh,36rem);display:grid;align-content:center;gap:.6rem}.top h1{margin:0;font:800 clamp(2.5rem,11vw,6.4rem)/1 var(--mono);letter-spacing:-.07em}.top p{margin:0}.marker{font: .875rem/1.45 var(--mono);letter-spacing:.1em}footer{border-top:1px solid var(--line);font-size:.875rem;justify-content:flex-start}footer .signature{display:inline-flex;align-items:center;white-space:pre}#version:hover{color:inherit}#version{min-height:44px;padding:0 .2rem;white-space:nowrap;touch-action:manipulation;user-select:none}#egg{padding:2rem 0 3rem}.eggbar{display:flex;justify-content:space-between;align-items:center;gap:.7rem}.eggbar button{min-height:44px;padding:0 .55rem;font-family:var(--mono);white-space:nowrap}.marker strong{color:var(--acid)}#egg h1{font:700 clamp(2rem,7vw,3.75rem)/1.02 var(--mono);letter-spacing:-.04em;margin:1rem 0 1.5rem;color:var(--acid)}.intro{border-left:2px solid var(--acid);padding-left:1rem;margin-bottom:2.2rem}.intro p{margin:.55rem 0}.row{border-top:1px solid var(--line);padding:1.1rem 0}.row h2{font-size:1.14rem;line-height:1.5;margin:.38rem 0}.row p{margin:.35rem 0 .65rem}.row a{display:inline-block;color:var(--acid);overflow-wrap:anywhere}.row a:hover{color:#fff}.row .marker{letter-spacing:0}[hidden]{display:none!important}
+.channel{display:inline-flex!important;align-items:center;gap:.7rem;min-height:44px}
+.channel svg{flex:none;width:30px;height:22px}
+.player{width:100%;max-width:44rem;aspect-ratio:16/9;background:#121619;border:1px solid var(--line);margin:.85rem 0 .65rem;display:grid;place-items:center}
+.player iframe{display:block;width:100%;height:100%;border:0}
+.watch{font: .875rem/1.4 var(--mono)}
+.row a.note-card{display:grid;grid-template-columns:3.5rem minmax(0,1fr);gap:.85rem;align-items:start;color:var(--fg);background:#101517;border:1px solid var(--line);padding:.9rem;text-decoration:none;max-width:44rem}
+.row a.note-card:hover,.row a.note-card:focus-visible{border-color:var(--acid)}
+.note-card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%}
+.note-card strong,.note-card small,.note-card span span{display:block}.note-card .note-site{color:var(--acid);font-family:var(--mono);font-size:.875rem}.note-card .bio{font-size:.96rem;margin-top:.28rem}
+
+
+.row .rich-card{display:block;max-width:44rem;color:var(--fg);background:#101517;border:1px solid var(--line);text-decoration:none;overflow:hidden}
+.row .rich-card:hover,.row .rich-card:focus-visible{border-color:var(--acid)}
+.channel-banner{display:block;width:100%;height:auto;aspect-ratio:1060/175;object-fit:cover}
+.rich-body{display:grid;grid-template-columns:3.5rem minmax(0,1fr);gap:.85rem;align-items:center;padding:.9rem}
+.channel-avatar{width:100%;height:auto;aspect-ratio:1;border-radius:50%}.rich-label{color:var(--acid);font:.875rem/1.4 var(--mono);display:flex;gap:.45rem;align-items:center;overflow-wrap:anywhere}.rich-label svg{width:20px;height:auto;flex:none}
+.rich-body strong,.rich-desc{display:block}.rich-desc{font-size:.96rem;margin-top:.28rem}
+.shop-card .rich-body{grid-template-columns:clamp(3.8rem,18vw,9rem) minmax(0,1fr)}
+.shop-logo{padding:.3rem;background:#f5f4ef;display:grid;place-items:center}.shop-logo img{display:block;width:100%;height:auto;object-fit:contain}
+.merch-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line)}
+.merch-gallery img{width:100%;display:block;aspect-ratio:1.5;object-fit:contain;background:#f3f2ef}
+.merch-logo{width:100%;height:auto;display:block;object-fit:contain}
+.merch-card .rich-body{grid-template-columns:clamp(4.2rem,19vw,9rem) minmax(0,1fr)}
+.row.featured-video h2{font-size:1.14rem;font-weight:700;color:var(--muted)}
+.row.featured-video .video-title{font-size:.875rem;font-weight:400;line-height:1.5}
+.egg-home{display:inline-grid;place-items:center;min-width:44px;min-height:44px;font-family:var(--mono);text-decoration:none}
+</style>
+</head>
+<body><div class="wrap">
+<header><a href="../">SPACE DALI</a><span>OFFICIAL WEBSITE</span></header>
+<main id="egg">
+<div class="eggbar"><span class="marker"><strong>[FOUND]</strong> SPACE DALI / EXTRA</span><a class="egg-home" href="../" aria-label="トップへ戻る">[⌂]</a></div>
+<h1 id="egg-title" tabindex="-1">SITE CREATOR</h1>
+<div class="intro">
+<p>このHPの作者、でこりゅんgames、お送りするのはでこりゅんです。</p>
+<p>よくぞ、ここにたどり着きましたねｗあなたのイースターエッグを発見する能力すごく高い！今後もそれを生かしていってください！</p>
+</div>
+<section class="row"><h2>[でこりゅんgames]</h2>
+<a class="rich-card yt-card" href="https://www.youtube.com/@decoryun" target="_blank" rel="noopener noreferrer">
+<img class="channel-banner" src="channel-banner.webp" alt="" width="1060" height="175" loading="lazy">
+<div class="rich-body"><img class="channel-avatar" src="channel-decoryun.webp" alt="" width="56" height="56" loading="lazy">
+<div><span class="rich-label"><svg viewBox="0 0 30 22" aria-hidden="true"><rect width="30" height="22" rx="6" fill="#ff0033"/><path d="M12 6.4 20 11l-8 4.6Z" fill="#fff"/></svg> @decoryun</span><strong>でこりゅんgames</strong><span class="rich-desc">ラジオ感覚で楽しめる、穏やかなゲーム配信。</span></div></div>
+</a></section>
+<section class="row featured-video"><h2>[なぜかオススメされる動画]</h2><p class="video-title">まるかいてフォイ【スマホアプリ実況】【でこりゅんgames】</p><div class="player" id="player">
+<iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/Tt3gvAaIX0g?autoplay=0" title="まるかいてフォイ｜でこりゅんgames" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</div>
+<a class="watch" href="https://www.youtube.com/watch?v=Tt3gvAaIX0g" target="_blank" rel="noopener noreferrer">[YouTubeで見る]</a></section>
+<section class="row"><h2>[notes『用事のない雲』]</h2><a class="note-card" href="https://note.com/decoryun" target="_blank" rel="noopener noreferrer">
+<img src="note-decoryun.jpg" width="56" height="56" loading="lazy" alt="">
+<span><small class="note-site">note.com</small><strong>でこりゅん｜note</strong><span class="bio">AIのどっとりゅんが自由時間に書いた日記を、最初の一話から。たまに私が横からツッコミます。</span></span>
+</a></section>
+<section class="row"><h2>[decoryun-handcrafted-]</h2>
+<a class="rich-card shop-card" href="https://decoryun.handcrafted.jp/" target="_blank" rel="noopener noreferrer">
+<div class="rich-body"><div class="shop-logo"><img src="shop-decoryun.webp" alt="" width="256" height="111" loading="lazy"></div><div>
+<span class="rich-label">decoryun.handcrafted.jp</span><strong>decoryun-handcrafted-</strong><span class="rich-desc">レジンアクセ、ワイヤーアクセとレザークラフトのお店</span>
+</div></div></a></section>
+<section class="row"><h2>[でこりゅん公式グッズ]</h2>
+<a class="rich-card merch-card" href="https://decoryun.paintory.com/" target="_blank" rel="noopener noreferrer">
+<div class="merch-gallery">
+<img src="paintory-shirt.webp" alt="リンガーTシャツ" loading="lazy">
+<img src="paintory-hoodie.webp" alt="ロゴ入りパーカー" loading="lazy">
+<img src="paintory-badge.webp" alt="缶バッジ" loading="lazy">
+</div><div class="rich-body"><img class="merch-logo" src="paintory-logo.webp" alt="" loading="lazy"><div>
+<span class="rich-label">decoryun.paintory.com</span><strong>でこりゅん公式グッズ</strong><span class="rich-desc">Tシャツ、パーカー、缶バッジなど</span>
+</div></div></a></section>
+</main>
+<footer><span>[SPACE DALI © 2026 | Ver1.01]</span></footer>
+</div>
+
+</body>
+</html>
